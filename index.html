@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Andrea - 50 años</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- 🌌 PARTICULAS -->
+<canvas id="stars"></canvas>
+
+<!-- 🐦 HERO -->
+<section class="hero">
+
+  <div class="hero-content">
+    <h1 class="title-script name-with-bird">
+      <span class="name-with-colibri">Andrea<img src="2e93119a6f4a138992c8021f91b51f74.gif" class="colibri" alt="" width="200" height="200" /></span>
+    </h1>
+    <h2 class="subtitle">Celebra sus 50</h2>
+    <p class="text">Una noche inolvidable</p>
+  </div>
+
+</section>
+
+<!-- INVITACIÓN -->
+<section class="section">
+  <h1 class="title-script">¡Estás invitado!</h1>
+  <p class="text">Nos encantaría que seas parte de este momento</p>
+
+  <div class="countdown">
+    <div class="circle"><span id="d">0</span><small>DÍAS</small></div>
+    <div class="circle"><span id="h">0</span><small>HS</small></div>
+    <div class="circle"><span id="m">0</span><small>MIN</small></div>
+    <div class="circle"><span id="s">0</span><small>SEG</small></div>
+  </div>
+</section>
+
+<!-- CELEBRACIÓN -->
+<section class="section">
+  <h2 class="title">CELEBRACIÓN</h2>
+
+  <div class="date-box">
+    <span>22 MAYO</span>
+    <span class="divider"></span>
+    <span>21:00 PM</span>
+  </div>
+
+  <p class="text">Aveiro Eventos</p>
+
+  <a class="btn" href="https://maps.app.goo.gl/ANje3drm9WSm52z49" target="_blank">
+    VER UBICACIÓN
+  </a>
+</section>
+
+<!-- DRESS CODE -->
+<section class="section" data-aos="fade-up">
+  
+  <h2 class="title">DRESS CODE</h2>
+  <div class="icon-row">
+    <span>👔</span>
+    <span>👗</span>
+  </div>
+  <p class="text">Formal</p>
+  <p class="text">¡Luce tu mejor look!</p>
+</section>
+<!-- RSVP -->
+<section class="section" id="rsvp">
+  <h2 class="title">Confirmar asistencia</h2>
+
+  <form onsubmit="return confirmar(event)">
+    <input type="text" id="nombre" placeholder="Tu nombre" required />
+    <br>
+    <button type="submit">Confirmar</button>
+  </form>
+</section>
+<!-- Música: colocá un archivo MP3 con este nombre junto a index.html (o cambiá el src) -->
+<audio id="bg-music" src="Oh, Pretty Woman.mp3" loop preload="auto" hidden></audio>
+<script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+</body>
+</html>
