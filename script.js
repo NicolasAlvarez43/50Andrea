@@ -51,30 +51,51 @@ setInterval(() => {
   document.getElementById("s").innerText = Math.floor((diff / 1000) % 60);
 }, 1000);
 
-// 🎵 Música: arranca con el primer scroll (así el navegador acepta la reproducción)
+// 🎵 Música: Safari en iOS no acepta play() con solo scroll; hace falta toque o click (o pointer).
 (function () {
   const audio = document.getElementById("bg-music");
   if (!audio) return;
   audio.volume = 0.75;
 
-  const scrollOpts = { passive: true, capture: true };
+  const opt = { passive: true, capture: true };
+  const sources = [
+    [window, "scroll"],
+    [window, "wheel"],
+    [document, "touchstart"],
+    [document, "pointerdown"],
+    [document, "click"],
+  ];
+  var finished = false;
 
-  function onScroll() {
+  function removeListeners() {
+    if (finished) return;
+    finished = true;
+    sources.forEach(function (p) {
+      p[0].removeEventListener(p[1], tryPlay, opt);
+    });
+  }
+
+  function tryPlay() {
+    if (finished) return;
     if (!audio.paused) {
-      window.removeEventListener("scroll", onScroll, scrollOpts);
+      removeListeners();
       return;
     }
     const p = audio.play();
     if (p && p.then) {
       p
         .then(function () {
-          window.removeEventListener("scroll", onScroll, scrollOpts);
+          removeListeners();
         })
         .catch(function () {});
+    } else {
+      removeListeners();
     }
   }
 
-  window.addEventListener("scroll", onScroll, scrollOpts);
+  sources.forEach(function (p) {
+    p[0].addEventListener(p[1], tryPlay, opt);
+  });
 })();
 
 // 📲 WHATSAPP
